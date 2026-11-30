@@ -1,0 +1,43 @@
+<resources>
+    <style name="Theme.GuildHub" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorOnPrimary">@color/stone</item>
+        <item name="colorSecondary">@color/crimson</item>
+        <item name="colorSurface">@color/wood</item>
+        <item name="colorOnSurface">@color/parchment</item>
+        <item name="android:windowBackground">@drawable/bg_main</item>
+        <item name="android:statusBarColor">#241A14</item>
+        <item name="android:navigationBarColor">#0E0A07</item>
+        <item name="android:textColor">@color/parchment</item>
+        <item name="android:textColorPrimary">@color/parchment</item>
+        <item name="android:textColorSecondary">#B8A98A</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.GuildHub.Dialog</item>
+    </style>
+    <style name="ThemeOverlay.GuildHub.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/wood</item>
+        <item name="colorOnSurface">@color/parchment</item>
+        <item name="colorPrimary">@color/gold</item>
+        <item name="shapeAppearanceLargeComponent">@style/Round24</item>
+    </style>
+    <style name="Round24" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">24dp</item>
+    </style>
+    <style name="GoldButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/gold</item>
+        <item name="android:textColor">@color/stone</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+    <style name="GhostButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/gold</item>
+        <item name="android:textColor">@color/gold</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+    <style name="GuildInput" parent="">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:textColor">@color/parchment</item>
+        <item name="android:textColorHint">#8C7A66</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>

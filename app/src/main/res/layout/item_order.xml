@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/wood" app:strokeColor="#5A4636" app:strokeWidth="1dp" app:cardCornerRadius="16dp" app:cardElevation="4dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageView android:id="@+id/ivGame" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="10dp" />
+            <TextView android:id="@+id/tvGame" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textColor="@color/gold" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip"
+                android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/parchment" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvAccount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#B8A98A" />
+        <TextView android:id="@+id/tvPay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#B8A98A" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnPay" style="@style/GoldButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pay" />
+            <Button android:id="@+id/btnEdit" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Edit" />
+            <Button android:id="@+id/btnDelete" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delete" android:textColor="#FF6B6B" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "708904348442",
+    "firebase_url": "https://guildhub-fab80-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "guildhub-fab80",
+    "storage_bucket": "guildhub-fab80.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:708904348442:android:918377dff3ce55f8a11aa3",
+        "android_client_info": {
+          "package_name": "com.guildhub.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "708904348442-4r1j1sohr76n0g93ob69assveg41n3g5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.guildhub.app",
+            "certificate_hash": "ac2dfbf9460ec1e42376344de8b3737f2dd8b2d0"
+          }
+        },
+        {
+          "client_id": "708904348442-nsm3pdbnmabprcjonv3r3kkavfutpie7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA770nK0FYuj79sxiy5gbCDY8w4meOqF5U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "708904348442-nsm3pdbnmabprcjonv3r3kkavfutpie7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
