@@ -6,6 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.guildhub.app.databinding.ItemOrderBinding
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class OrderAdapter(
     private val onPay: (Order) -> Unit,
@@ -13,6 +16,7 @@ class OrderAdapter(
     private val onDelete: (Order) -> Unit
 ) : RecyclerView.Adapter<OrderAdapter.VH>() {
     private var items = listOf<Order>()
+    private val fmt = SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault())
     fun submit(list: List<Order>) { items = list; notifyDataSetChanged() }
     class VH(val b: ItemOrderBinding) : RecyclerView.ViewHolder(b.root)
 
@@ -26,7 +30,8 @@ class OrderAdapter(
         h.b.tvGame.text = o.game
         h.b.tvItem.text = "${o.item} • ₱${"%,.2f".format(o.price)}"
         h.b.tvAccount.text = "ID: ${o.userId}" + if (o.zoneId.isNotEmpty()) " (${o.zoneId})" else ""
-        h.b.tvPay.text = "GCash • ${o.gcashNumber}"
+        h.b.tvPay.text = "${o.payment} • ${o.paymentRef}"
+        h.b.tvDate.text = if (o.createdAt > 0) fmt.format(Date(o.createdAt)) else ""
         h.b.tvStatus.text = o.status.uppercase()
         h.b.tvStatus.setTextColor(Color.parseColor(if (o.status == "Paid") "#6BCB77" else "#FFB84D"))
         val pending = o.status == "Pending"

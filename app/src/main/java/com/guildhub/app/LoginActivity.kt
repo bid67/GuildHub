@@ -4,14 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
+import android.view.View
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.google.android.gms.common.api.ApiException
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
 import com.guildhub.app.databinding.ActivityLoginBinding
 
 class LoginActivity : AppCompatActivity() {
@@ -19,37 +15,24 @@ class LoginActivity : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
     private val tag = "LoginLifecycle"
 
-    private val googleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        try {
-            val acct = GoogleSignIn.getSignedInAccountFromIntent(r.data).getResult(ApiException::class.java)
-            auth.signInWithCredential(GoogleAuthProvider.getCredential(acct.idToken, null))
-                .addOnCompleteListener { if (it.isSuccessful) goMain() else toast(it.exception?.message) }
-        } catch (e: ApiException) { toast("Google sign-in failed: ${e.statusCode}") }
-    }
-
     override fun onCreate(s: Bundle?) {
         super.onCreate(s); Log.d(tag, "onCreate")
         b = ActivityLoginBinding.inflate(layoutInflater); setContentView(b.root)
+        b.card.capWidth(480)
 
         b.btnLogin.setOnClickListener {
             val (e, p) = input() ?: return@setOnClickListener
+            setLoading(true)
             auth.signInWithEmailAndPassword(e, p).addOnCompleteListener {
-                if (it.isSuccessful) goMain() else toast(it.exception?.message)
+                if (it.isSuccessful) goMain() else { setLoading(false); toast(AuthErrors.message(it.exception)) }
             }
         }
-        b.btnRegister.setOnClickListener {
-            val (e, p) = input() ?: return@setOnClickListener
-            auth.createUserWithEmailAndPassword(e, p).addOnCompleteListener {
-                if (it.isSuccessful) goMain() else toast(it.exception?.message)
-            }
-        }
-        b.btnGoogle.setOnClickListener {
-            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(getString(resources.getIdentifier("default_web_client_id", "string", packageName)))
-                .requestEmail().build()
-            val client = GoogleSignIn.getClient(this, gso)
-            client.signOut().addOnCompleteListener { googleLauncher.launch(client.signInIntent) }
-        }
+        b.btnRegister.setOnClickListener { startActivity(Intent(this, RegisterActivity::class.java)) }
+    }
+
+    private fun setLoading(on: Boolean) {
+        b.progress.visibility = if (on) View.VISIBLE else View.GONE
+        b.btnLogin.isEnabled = !on; b.btnRegister.isEnabled = !on
     }
 
     private fun input(): Pair<String, String>? {
@@ -62,7 +45,7 @@ class LoginActivity : AppCompatActivity() {
     private fun goMain() {
         startActivity(Intent(this, MainActivity::class.java)); finish()
     }
-    private fun toast(m: String?) = Toast.makeText(this, m ?: "Error", Toast.LENGTH_LONG).show()
+    private fun toast(m: String) = Toast.makeText(this, m, Toast.LENGTH_LONG).show()
 
     override fun onStart() {
         super.onStart(); Log.d(tag, "onStart")

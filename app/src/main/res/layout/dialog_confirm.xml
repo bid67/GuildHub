@@ -26,7 +26,7 @@
             <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Total" android:textColor="#B8A98A" />
             <TextView android:id="@+id/tvCTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold" android:textSize="24sp" android:textStyle="bold" />
         </LinearLayout>
-    <Button android:id="@+id/btnPayNow" style="@style/GoldButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp" android:text="Pay Now with GCash" app:icon="@drawable/ic_gcash" app:iconTint="@null" app:iconSize="26dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnPayNow" style="@style/GoldButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp" android:text="Pay Now with GCash" app:icon="@drawable/ic_gcash" app:iconTint="@null" app:iconSize="26dp" />
     <Button android:id="@+id/btnLater" style="@style/GhostButton" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:text="Pay Later" />
     <Button android:id="@+id/btnCancel" style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cancel" android:textColor="#B8A98A" />
 </LinearLayout>

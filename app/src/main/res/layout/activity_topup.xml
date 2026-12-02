@@ -19,25 +19,39 @@
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1   Enter your account" android:textColor="@color/gold" android:textStyle="bold" android:textSize="16sp" />
                     <EditText android:id="@+id/etUserId" style="@style/GuildInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="text" />
                     <EditText android:id="@+id/etZoneId" style="@style/GuildInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="Zone ID" android:inputType="number" />
+                    <Spinner android:id="@+id/spServer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:minHeight="48dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="@color/wood" app:cardCornerRadius="16dp" app:strokeColor="#5A4636" app:strokeWidth="1dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
                     <TextView android:id="@+id/tvCurrency" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:textColor="@color/gold" android:textStyle="bold" android:textSize="16sp" />
-                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPacks" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
+                    <GridLayout android:id="@+id/gridPacks" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
                 app:cardBackgroundColor="@color/wood" app:cardCornerRadius="16dp" app:strokeColor="#5A4636" app:strokeWidth="1dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3   Payment method" android:textColor="@color/gold" android:textStyle="bold" android:textSize="16sp" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_gcash" android:padding="16dp" android:layout_marginTop="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GCash" android:drawableStart="@drawable/ic_gcash" android:drawablePadding="12dp" android:gravity="center_vertical" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="18sp" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Only available payment method" android:textColor="#CFE0FF" android:textSize="12sp" />
+                    <LinearLayout android:id="@+id/listPay" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                    <LinearLayout android:id="@+id/groupMobile" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <EditText android:id="@+id/etPayNumber" style="@style/GuildInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp" android:inputType="phone" android:maxLength="11" />
                     </LinearLayout>
-                    <EditText android:id="@+id/etGcash" style="@style/GuildInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
-                        android:hint="GCash number (09XXXXXXXXX)" android:inputType="phone" android:maxLength="11" />
+                    <LinearLayout android:id="@+id/groupCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                        <EditText android:id="@+id/etCardName" style="@style/GuildInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp" android:hint="Name on card" android:inputType="textPersonName|textCapCharacters" />
+                        <EditText android:id="@+id/etCardNumber" style="@style/GuildInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp" android:hint="Card number" android:inputType="phone" android:maxLength="19" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                            <EditText android:id="@+id/etExpiry" style="@style/GuildInput" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                                android:layout_marginEnd="6dp" android:hint="MM/YY" android:inputType="phone" android:maxLength="5" />
+                            <EditText android:id="@+id/etCvv" style="@style/GuildInput" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                                android:layout_marginStart="6dp" android:hint="CVV" android:inputType="numberPassword" android:maxLength="3" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:textColor="#8C7A66"
+                            android:text="Card details are never saved. Only the card brand and last 4 digits are kept on your order." />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

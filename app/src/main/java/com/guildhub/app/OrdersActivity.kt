@@ -65,8 +65,8 @@ class OrdersActivity : AppCompatActivity() {
     }
 
     private fun pay(o: Order) {
-        MaterialAlertDialogBuilder(this).setTitle("Pay with GCash")
-            .setMessage("Pay ₱${"%,.2f".format(o.price)} for ${o.item}?\nGCash: ${o.gcashNumber}\n\n(Simulated payment for this project)")
+        MaterialAlertDialogBuilder(this).setTitle("Confirm payment")
+            .setMessage("Pay ₱${"%,.2f".format(o.price)} for ${o.item}?\n${o.payment}: ${o.paymentRef}\n\n(Simulated payment for this project)")
             .setPositiveButton("Pay Now") { _, _ -> ref.child(o.id).child("status").setValue("Paid").addOnFailureListener { toast(it.message ?: "Failed") }; toast("Payment successful") }
             .setNegativeButton("Cancel", null).show()
     }
@@ -74,7 +74,7 @@ class OrdersActivity : AppCompatActivity() {
         startActivity(Intent(this, TopUpActivity::class.java)
             .putExtra("game", o.gameId).putExtra("orderId", o.id).putExtra("userId", o.userId)
             .putExtra("zoneId", o.zoneId).putExtra("item", o.item)
-            .putExtra("gcash", o.gcashNumber).putExtra("createdAt", o.createdAt))
+            .putExtra("payment", o.payment).putExtra("ref", o.paymentRef).putExtra("createdAt", o.createdAt))
     }
     private fun delete(o: Order) {
         MaterialAlertDialogBuilder(this).setTitle("Delete order?").setMessage("${o.game} – ${o.item}")
