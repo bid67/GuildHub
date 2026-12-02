@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_header"
+        android:padding="20dp" android:paddingTop="28dp" android:gravity="center_vertical">
+        <ImageView android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp" android:padding="8dp" android:src="@drawable/ic_back" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Profile"
+            android:textColor="@color/gold" android:textSize="22sp" android:textStyle="bold" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/wood" app:cardCornerRadius="20dp" app:strokeColor="#5A4636" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+                    <FrameLayout android:layout_width="88dp" android:layout_height="88dp" android:background="@drawable/bg_badge">
+                        <TextView android:id="@+id/tvInitial" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center"
+                            android:textColor="@color/gold" android:textSize="38sp" android:textStyle="bold" />
+                    </FrameLayout>
+                    <TextView android:id="@+id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                        android:textColor="@color/parchment" android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#B8A98A" />
+                    <TextView android:id="@+id/tvSince" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:textColor="#8C7A66" android:textSize="13sp" />
+                    <Button android:id="@+id/btnLogout" style="@style/GhostButton" android:layout_width="match_parent" android:layout_height="56dp"
+                        android:layout_marginTop="24dp" android:text="Log out" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
